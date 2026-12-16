@@ -1,0 +1,46 @@
+# Trazabilidad
+
+Paso 7: https://app.notion.com/p/f73d4c11c8b7820686a80190f01496ae — CommonJS, /api/v1, rutas,
+controladores, servicios y modelos, paginación SQL, data/meta, Location y JSON. Sprint 6:
+https://app.notion.com/p/60ad4c11c8b783cca5a201bc1eb8b319 — bcrypt, JWT, dotenv, AuthN/AuthZ,
+401/403. React: https://app.notion.com/p/3e0d4c11c8b78215908201f141faccec — Vite, JSX, Context,
+hooks, routing, fetch y estilos existentes. Diferencias deliberadas: PostgreSQL/Neon en lugar de
+SQLite; rol persistido heredado user traducido a consumer en la API; frontend React completo en
+lugar de solo backoffice; Se agregan vistas SSR en /ssr que reutilizan los mismos servicios; la
+tienda React conserva la interfaz principal. WebSocket requiere relay separado. Cuatro pruebas
+unitarias aprobadas en el build b3df1ca. Falta validar en navegador y contrastar todos los
+ejercicios.
+
+Sprint 5: https://app.notion.com/p/e35d4c11c8b7822d9a5c81e943b9f830 — CRUD categorías y estadísticas
+protegidas en /api/v1/stats. Manos a la obra I–V
+(https://app.notion.com/p/3e0d4c11c8b78215908201f141faccec): SPA, componentes, Atomic Design,
+eventos/estado, SCSS responsive, consumo de API, routing y login. Las páginas se organizan ahora en
+src/views y estilos globales en src/styles, como propone Manos a la obra II. El práctico V es un
+gestor de proyectos, no un comercio: se trasladan conceptos, no se mezclan dominios. El build
+ejecuta pruebas unitarias antes de compilar. Pendiente: configuración segura de credenciales, relay
+WS, pruebas completas. Se incorporaron vistas EJS de catálogo, detalle y cuenta con sesiones
+PostgreSQL; faltan pruebas de integración y no se ha migrado el carrito EJS completo.
+
+Dashboard React: CategoryManager y DashboardStats consumen endpoints del Sprint 5 mediante fetch y
+formularios controlados. Se añade prueba HTTP de 401, 400, 404 sin BD.
+
+Sprints 1–4: catálogo, detalle, registro, login, carrito y checkout EJS; carrito en sesión con
+precios consultados en PostgreSQL, orden confirmada sin cobro electrónico; schema.sql e
+inicialización; servidor ws local asociado a Express, evento cartUpdated por sesión, reconexión y
+estado visual, sincronización de carrito sin recargar. En Vercel el carrito SSR usa polling
+explícito porque el servidor persistente no está desplegado. React conserva su relay externo para
+catálogo. No se ejecutaron pruebas de integración con BD. Fuentes:
+https://app.notion.com/p/affd4c11c8b7839ba0e78101d783ce70
+https://app.notion.com/p/3e4d4c11c8b7836cad140111b2925ada
+https://app.notion.com/p/660d4c11c8b7823ab95b015f4ba5de70
+https://app.notion.com/p/ffcd4c11c8b783d49e21812ddf93d207
+
+Sprint 3: búsqueda por nombre, filtro por categoría, orden por precio, productos relacionados y
+sugeridos en el modelo/servicio. React Detail consulta el recurso individual y sus relacionados, no
+toda la colección. El carrito React sincroniza pestañas por storage (no por WebSocket). Último build
+confirmado 190d3b2: 5 pruebas aprobadas, Vite compilado; cambios posteriores requieren nuevo build.
+
+Guía de estudio web y GUIA-DEFENSA.md actualizadas para esta rama (no describen el handler antiguo).
+Catálogo React aplica filtros y orden por API; se añade indicador de conexión y vaciado del carrito.
+Se agregan pruebas de JWT/bcrypt y servicio de productos con modelos simulados; no equivalen a
+integración con Neon.

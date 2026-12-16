@@ -1,0 +1,17 @@
+const app = require('../back/app');
+module.exports = (req, res) => {
+  const url = new URL(req.url, 'http://localhost');
+  if (url.pathname === '/api/index') {
+    const route = url.searchParams.get('route'),
+      web = url.searchParams.get('web');
+    if (route && /^v1(?:\/|$)/.test(route)) {
+      url.pathname = '/api/' + route;
+      url.searchParams.delete('route');
+    } else if (web !== null) {
+      url.pathname = '/ssr/' + web;
+      url.searchParams.delete('web');
+    }
+    req.url = url.pathname + url.search;
+  }
+  return app(req, res);
+};

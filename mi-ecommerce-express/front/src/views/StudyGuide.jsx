@@ -1,0 +1,199 @@
+import { useState } from "react"
+import { Link } from "react-router-dom"
+import { BookOpen, Monitor, Server, Database, Info } from "lucide-react"
+const notion = "https://app.notion.com/p/"
+const topics = [
+  [
+    "Sprint 1 · Node, Express y EJS",
+    "affd4c11c8b7839ba0e78101d783ce70",
+    "Node ejecuta JavaScript; Express recibe HTTP y EJS produce HTML en el servidor.",
+    "back/app.js, back/src/routes/webRoutes.js, back/src/views/",
+    "Abrir /ssr y luego el detalle de un producto. React continúa como tienda principal.",
+  ],
+  [
+    "Sprint 2 · MVC y sesiones",
+    "3e4d4c11c8b7836cad140111b2925ada",
+    "Las rutas asignan peticiones a controladores; las vistas presentan datos y los servicios concentran reglas.",
+    "back/src/controllers/cartController.js, back/src/services/cartService.js",
+    "La sesión almacena IDs y cantidades, no precios. El servicio calcula los totales.",
+  ],
+  [
+    "Sprint 3 · Persistencia SQL",
+    "660d4c11c8b7823ab95b015f4ba5de70",
+    "Una base relacional mantiene datos persistentes. El modelo encapsula SQL parametrizado.",
+    "bd/schema.sql, bd/database.js, back/src/models/productModel.js",
+    "PostgreSQL/Neon sustituye SQLite; las consultas son asíncronas y usan " +
+      "parámetros $1, $2. La migración histórica desde JSON está en los sprints anteriores.",
+  ],
+  [
+    "Sprint 4 · WebSocket",
+    "ffcd4c11c8b783d49e21812ddf93d207",
+    "WebSocket conserva una conexión bidireccional. HTTP sigue siendo solicitud/respuesta.",
+    "back/src/websocket/cartEvents.js, back/server.js, back/src/views/cart.ejs",
+    "El servidor Express local emite cartUpdated por sesión. En Vercel SSR usa polling; el relay " +
+      "externo de catálogo React requiere configuración. No afirmar que WebSocket funciona en " +
+      "producción sin comprobarlo.",
+  ],
+  [
+    "Sprint 5 y paso 7 · REST",
+    "f73d4c11c8b7820686a80190f01496ae",
+    "La API es un contrato de recursos, métodos y representaciones JSON. REST es stateless. " +
+      "Las capas son responsabilidades lógicas; los niveles son unidades de despliegue.",
+    "back/src/api/routes/productApiRoutes.js, controllers/productApiController.js, services/productService.js, models/productModel.js",
+    "GET /api/v1/products?page=1&limit=20 retorna data y meta; POST devuelve 201 y Location.",
+  ],
+  [
+    "Sprint 6 · Seguridad",
+    "60ad4c11c8b783cca5a201bc1eb8b319",
+    "AuthN identifica; AuthZ verifica permisos. JWT firmado viaja como Bearer. bcrypt protege contraseñas; dotenv carga secretos.",
+    "back/src/services/authService.js, back/src/middleware/auth.js",
+    "verifyToken exige token válido, requireAdmin exige rol admin. 401 sin identidad y 403 sin " +
+      "permiso. SSR usa sesiones persistentes y CSRF.",
+  ],
+  [
+    "React · Componentes y Atomic Design",
+    "322d4c11c8b78372b3d581188fea6437",
+    "JSX permite expresar la UI; props transmiten datos; componentes reutilizables componen la SPA.",
+    "front/src/components/atoms, molecules, organisms, views",
+    "ProductGrid organiza tarjetas. CategoryManager recibe props y administra un formulario.",
+  ],
+  [
+    "React · Context y Hooks",
+    "189d4c11c8b782a3b989811c238b4270",
+    "useState conserva estado; useEffect sincroniza con sistemas externos; Context evita prop drilling.",
+    "front/src/context/StoreContext.jsx, front/src/hooks/useProducts.js",
+    "StoreProvider comparte carrito y sesión. useStore usa useContext. useProducts maneja carga, error y actualización.",
+  ],
+  [
+    "React · HTTP y formularios",
+    "046d4c11c8b78360b34981764f40fd82",
+    "fetch devuelve una promesa; el cliente procesa JSON y estados HTTP. Los formularios controlados usan estado.",
+    "front/src/services/api.js, front/src/views/Admin.jsx",
+    "React no ejecuta SQL. Envía HTTP a Express; el backend valida y devuelve datos.",
+  ],
+  [
+    "React · Routing y SCSS",
+    "7dbd4c11c8b7821684b38104d9eaea4e",
+    "React Router decide qué vista mostrar sin recargar el documento. SCSS compila a CSS.",
+    "front/src/App.jsx, front/src/main.jsx, front/src/styles",
+    "BrowserRouter, Routes, Route y Outlet. Vite compila los recursos.",
+  ],
+]
+export default function StudyGuide() {
+  const [selected, setSelected] = useState(0)
+  const [title, id, theory, files, example] = topics[selected]
+  return (
+    <section className="section study-content">
+      <span className="eyebrow">PROGRAMACIÓN WEB · DEFENSA ORAL</span>
+      <h1>Guía de estudio de MiEcommerce</h1>
+      <p>
+        Versión Express, React y Neon. Las explicaciones corresponden a la rama
+        feat/ecommerce-express-notion.
+      </p>
+      <div className="study-architecture">
+        <div>
+          <Monitor />
+          <strong>React / EJS</strong>
+          <small>CSR / SSR</small>
+        </div>
+        <span>HTTP →</span>
+        <div>
+          <Server />
+          <strong>Express</strong>
+          <small>Router → Controller → Service → Model</small>
+        </div>
+        <span>SQL →</span>
+        <div>
+          <Database />
+          <strong>Neon</strong>
+          <small>PostgreSQL</small>
+        </div>
+      </div>
+      <div className="study-subtabs">
+        {topics.map(([name], i) => (
+          <button
+            key={name}
+            className={i === selected ? "active" : ""}
+            onClick={() => setSelected(i)}
+          >
+            {name}
+          </button>
+        ))}
+      </div>
+      <article className="study-section">
+        <h2>{title}</h2>
+        <h3>Qué significa</h3>
+        <p>{theory}</p>
+        <h3>Dónde está el código</h3>
+        <code>{files}</code>
+        <h3>Cómo se aplica</h3>
+        <p>{example}</p>
+        <a href={notion + id} target="_blank" rel="noreferrer">
+          Consultar Notion original
+        </a>
+      </article>
+      <article className="study-section">
+        <h2>Recorrido de una petición</h2>
+        <pre className="study-code">
+          {[
+            "GET /api/v1/products?page=1&limit=20",
+            "→ app.use('/api/v1', apiRoutes)",
+            "→ productApiRoutes.list",
+            "→ productApiController.list(req,res)",
+            "→ productService.getProducts(page,limit)",
+            "→ productModel.findAll(limit,offset)",
+            "→ PostgreSQL",
+            "← res.status(200).json({data,meta})",
+          ].join("\n")}
+        </pre>
+        <p>
+          El controlador interpreta HTTP. El servicio contiene reglas. El modelo conoce SQL. La
+          vista nunca accede directamente a la base.
+        </p>
+      </article>
+      <article className="study-section">
+        <h2>Preguntas de defensa</h2>
+        {[
+          [
+            "¿Por qué Neon?",
+            "SQLite es local; Neon ofrece persistencia PostgreSQL remota en un entorno serverless. " +
+              "No cambia la separación de responsabilidades.",
+          ],
+          [
+            "¿Cuántos React hay?",
+            "Una aplicación React, inicializada una vez en main.jsx. EJS es otro mecanismo de renderizado, no otra instancia de React.",
+          ],
+          [
+            "¿Dónde está el SQL?",
+            "En los modelos de back/src/models y la conexión en bd/database.js.",
+          ],
+          [
+            "¿Qué significa stateless?",
+            "Cada petición API lleva la información necesaria; el token no requiere una sesión en memoria del servidor.",
+          ],
+          [
+            "¿WebSocket y fetch son lo mismo?",
+            "No. Fetch consulta datos; WebSocket avisa cambios mediante una conexión persistente.",
+          ],
+          [
+            "¿Qué falta verificar?",
+            "Credenciales de Neon y JWT/sesiones en Vercel, flujo real de compras y WebSocket " +
+              "remoto. No confundir código implementado con servicio verificado.",
+          ],
+        ].map(([q, a]) => (
+          <details key={q}>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </article>
+      <p>
+        <Info size={18} /> La versión en Vercel no tiene las credenciales verificadas. Las pruebas
+        unitarias y de HTTP sin BD no sustituyen pruebas de integración.
+      </p>
+      <p>
+        <a href="/ssr">Ver catálogo EJS</a> · <Link to="/">Volver a la tienda</Link>
+      </p>
+    </section>
+  )
+}

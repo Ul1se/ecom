@@ -1,0 +1,65 @@
+import { useEffect, useState } from "react"
+import { Link, useParams } from "react-router-dom"
+import { Package } from "lucide-react"
+import { useStore } from "../context/StoreContext"
+import { productsApi } from "../services/api"
+import { money } from "../components/ProductCard"
+import ProductGrid from "../components/organisms/ProductGrid"
+export default function Detail() {
+  const { id } = useParams(),
+    [product, setProduct] = useState(null),
+    [related, setRelated] = useState([]),
+    [error, setError] = useState("")
+  const { add } = useStore()
+  useEffect(() => {
+    let active = true
+    setProduct(null)
+    setError("")
+    setRelated([])
+    Promise.all([productsApi.detail(id), productsApi.related(id)])
+      .then(([p, items]) => {
+        if (!active) return
+        setProduct(p)
+        setRelated(items)
+      })
+      .catch((e) => active && setError(e.message))
+    return () => {
+      active = false
+    }
+  }, [id])
+  if (error) return <div className="notice error">{error}</div>
+  if (!product) return <div className="notice">Cargando...</div>
+  return (
+    <>
+      <div className="breadcrumb">
+        <Link to="/">← Volver al listado</Link>
+        <span>› {product.category}</span>
+      </div>
+      <div className="detail">
+        <div className="detail-gallery">
+          <div className="detail-image">
+            {product.image ? (
+              <img src={product.image} alt={product.name} />
+            ) : product.emoji ? (
+              <span>{product.emoji}</span>
+            ) : (
+              <Package size={100} />
+            )}
+          </div>
+        </div>
+        <aside className="detail-info">
+          <h1>{product.name}</h1>
+          <div className="detail-price">
+            <strong>{money(product.price)}</strong>
+          </div>
+          <button onClick={() => add(product)}>Agregar al Carrito</button>
+          <p>{product.description || "Producto disponible en MiEcommerce."}</p>
+        </aside>
+      </div>
+      <section className="section">
+        <h2>También te puede interesar</h2>
+        <ProductGrid products={related} />
+      </section>
+    </>
+  )
+}
